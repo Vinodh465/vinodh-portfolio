@@ -1,0 +1,343 @@
+@import "tailwindcss";
+
+:root {
+  /* === LAVENDER / CORAL / NAVY THEME === */
+  --bg-primary:    #F1EFF9;
+  --bg-surface:    #FFFFFF;
+  --bg-card:       #FAF9FD;
+  --bg-card-hover: #F5F3FC;
+
+  --accent-coral:   #E76A45;
+  --accent-coral2:  #F28B6A;
+  --accent-navy:    #252A42;
+  --accent-lilac:   #D8D2F0;
+  --accent-gradient: linear-gradient(135deg, #E76A45 0%, #C94A28 100%);
+
+  --text-primary:   #252A42;
+  --text-secondary: #62647A;
+  --text-muted:     #9496A8;
+
+  --border:         #E2DFF3;
+  --border-hover:   #C8C2E8;
+
+  --shadow-sm:  0 1px 3px rgba(37,42,66,0.07), 0 1px 2px rgba(37,42,66,0.05);
+  --shadow-md:  0 4px 12px rgba(37,42,66,0.08), 0 2px 4px rgba(37,42,66,0.05);
+  --shadow-lg:  0 10px 30px rgba(37,42,66,0.10), 0 4px 8px rgba(37,42,66,0.06);
+
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+/* ─── Reset & Base ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb { background: var(--accent-lilac); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-coral); }
+::selection { background: rgba(231,106,69,0.18); color: var(--accent-coral); }
+
+/* ─── Typography ─── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+/* ─── Layout Utilities ─── */
+.section-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 480px) {
+  .section-container { padding-left: 1.75rem; padding-right: 1.75rem; }
+}
+
+@media (min-width: 768px) {
+  .section-container { padding-left: 3rem; padding-right: 3rem; }
+}
+
+@media (min-width: 1024px) {
+  .section-container { padding-left: 4rem; padding-right: 4rem; }
+}
+
+@media (min-width: 1280px) {
+  .section-container { padding-left: 2rem; padding-right: 2rem; }
+}
+
+/* ─── Navbar height token ─── */
+:root {
+  --nav-h: 68px;
+}
+
+.section-spacing { padding-top: 6rem; padding-bottom: 6rem; }
+@media (max-width: 768px) { .section-spacing { padding-top: 4rem; padding-bottom: 4rem; } }
+
+/* Account for fixed navbar height */
+.nav-offset { scroll-margin-top: 80px; }
+
+/* ─── Gradient Text ─── */
+.gradient-text {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Cards ─── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-card-hover);
+  box-shadow: var(--shadow-md);
+}
+
+/* ─── Buttons ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  background: var(--accent-gradient);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(231,106,69,0.3);
+}
+.btn-primary:hover {
+  opacity: 0.92;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(231,106,69,0.35);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  background: transparent;
+  color: var(--accent-coral);
+  border: 1.5px solid rgba(231,106,69,0.5);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+}
+.btn-outline:hover {
+  background: rgba(231,106,69,0.08);
+  border-color: var(--accent-coral);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(231,106,69,0.15);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  background: rgba(37,42,66,0.06);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s, border-color 0.2s;
+  text-decoration: none;
+}
+.btn-ghost:hover {
+  background: rgba(37,42,66,0.1);
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+/* ─── Section Label ─── */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.section-label span {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-coral);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  max-width: 5rem;
+  height: 1.5px;
+  background: var(--accent-lilac);
+  border-radius: 2px;
+}
+
+/* ─── Mono ─── */
+.font-mono { font-family: var(--font-mono); }
+
+/* ─── Soft dot pattern background ─── */
+.grid-bg {
+  background-image: radial-gradient(circle, rgba(37,42,66,0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ─── Coral glow ─── */
+.coral-glow { box-shadow: 0 0 32px rgba(231,106,69,0.12); }
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Tech badge ─── */
+.tech-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: rgba(37,42,66,0.07);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+/* ─── Section alternating backgrounds ─── */
+.section-alt { background-color: var(--bg-surface); }
+
+/* ─── Project card hover overlay ─── */
+.group:hover .group-hover\:opacity-100 { opacity: 1 !important; }
+
+/* ─── Scroll offset for fixed nav ─── */
+section[id] { scroll-margin-top: 68px; }
+
+/* ─── Hero responsive two-column layout ─── */
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+@media (min-width: 1024px) {
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+}
+
+/* ─── About section specific grid (wider left column) ─── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+  }
+}
+
+/* ─── Section header consistent spacing ─── */
+.section-header { margin-bottom: 3.5rem; }
+
+/* ─── Two-column content grid ─── */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .content-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+/* ─── Three-column card grid ─── */
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 640px)  { .card-grid-3 { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .card-grid-3 { grid-template-columns: 1fr 1fr 1fr; } }
+
+/* ─── Two-column card grid ─── */
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 640px) { .card-grid-2 { grid-template-columns: 1fr 1fr; } }
+
+/* ─── Skills layout ─── */
+.skills-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+@media (min-width: 1024px) {
+  .skills-layout {
+    grid-template-columns: 220px 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+}
+
+/* ─── Skills grid ─── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+@media (min-width: 640px) {
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+}
+
+
